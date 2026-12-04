@@ -1,0 +1,268 @@
+{
+  "generic": {
+    "slug": "generic",
+    "file": "generic.jpg",
+    "size_kb": 138,
+    "source": "https://live.staticflickr.com/8332/8106449332_7a512c66e2_b.jpg",
+    "creator": "Francisco Antunes",
+    "license": "by",
+    "title": "Pakistani Food"
+  },
+  "hero": {
+    "slug": "hero",
+    "file": "hero.jpg",
+    "size_kb": 79,
+    "source": "https://live.staticflickr.com/7181/6812068246_42edef6562.jpg",
+    "creator": "sokokyu",
+    "license": "by-nc",
+    "title": "#indian #food #thali #paloalto"
+  },
+  "halwa-puri": {
+    "slug": "halwa-puri",
+    "file": "halwa-puri.jpg",
+    "size_kb": 70,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Nihari_%26_Halwa_Puri_-_Breakfast_of_every_Lahori.jpg",
+    "creator": "Robin Crusoe",
+    "license": "by-sa",
+    "title": "Nihari & Halwa Puri - Breakfast of every Lahori"
+  },
+  "aloo-paratha": {
+    "slug": "aloo-paratha",
+    "file": "aloo-paratha.jpg",
+    "size_kb": 177,
+    "source": "https://live.staticflickr.com/82/245247260_69726c6a58_b.jpg",
+    "creator": "sfllaw",
+    "license": "by-sa",
+    "title": "Aloo paratha"
+  },
+  "anda-bhurji": {
+    "slug": "anda-bhurji",
+    "file": "anda-bhurji.jpg",
+    "size_kb": 86,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Egg_bhurji%28anda_bhurji%29.jpg",
+    "creator": "Siddb6",
+    "license": "by-sa",
+    "title": "Egg bhurji(anda bhurji)"
+  },
+  "siri-paye": {
+    "slug": "siri-paye",
+    "file": "siri-paye.jpg",
+    "size_kb": 206,
+    "source": "https://live.staticflickr.com/7119/7509124870_658394f38d_b.jpg",
+    "creator": "SiroGraphy",
+    "license": "by-nc",
+    "title": "Siri Paye - Shogran"
+  },
+  "chana-chaat": {
+    "slug": "chana-chaat",
+    "file": "chana-chaat.jpg",
+    "size_kb": 239,
+    "source": "https://live.staticflickr.com/5129/5297510123_635caa11a3_b.jpg",
+    "creator": "gsz",
+    "license": "by-nc-nd",
+    "title": "Chana chaat, Tiffin Wallah"
+  },
+  "doodh-patti": {
+    "slug": "doodh-patti",
+    "file": "doodh-patti.jpg",
+    "size_kb": 216,
+    "source": "https://live.staticflickr.com/644/30745797973_36a3f8960c_b.jpg",
+    "creator": "Riccardo Maria Mantero",
+    "license": "by-nc-nd",
+    "title": "Masala Chai"
+  },
+  "chicken-biryani": {
+    "slug": "chicken-biryani",
+    "file": "chicken-biryani.jpg",
+    "size_kb": 70,
+    "source": "https://live.staticflickr.com/30/66271934_e39e7c6da4.jpg",
+    "creator": "bro0ke",
+    "license": "by-nc-sa",
+    "title": "Chicken Biryani"
+  },
+  "beef-nihari": {
+    "slug": "beef-nihari",
+    "file": "beef-nihari.jpg",
+    "size_kb": 84,
+    "source": "https://live.staticflickr.com/2366/2244180340_b029edb47c.jpg",
+    "creator": "Kirti Poddar",
+    "license": "by-nc-sa",
+    "title": "Nalli Nihari"
+  },
+  "chicken-karahi": {
+    "slug": "chicken-karahi",
+    "file": "chicken-karahi.jpg",
+    "size_kb": 146,
+    "source": "https://live.staticflickr.com/1098/5151979958_f65425c24f_b.jpg",
+    "creator": "powerplantop",
+    "license": "by-nc-nd",
+    "title": "Chicken Karahi"
+  },
+  "daal-chawal": {
+    "slug": "daal-chawal",
+    "file": "daal-chawal.jpg",
+    "size_kb": 189,
+    "source": "https://live.staticflickr.com/5487/9604414003_57e8cbe948_b.jpg",
+    "creator": "smittenkittenorig",
+    "license": "by",
+    "title": "a bowl of dal & rice"
+  },
+  "chapli-kabab": {
+    "slug": "chapli-kabab",
+    "file": "chapli-kabab.jpg",
+    "size_kb": 204,
+    "source": "https://live.staticflickr.com/3499/3312100055_2eeabf3664_b.jpg",
+    "creator": "lorises",
+    "license": "by-nc-sa",
+    "title": "Chapli kabab with buffalo meat"
+  },
+  "seekh-kabab": {
+    "slug": "seekh-kabab",
+    "file": "seekh-kabab.jpg",
+    "size_kb": 129,
+    "source": "https://live.staticflickr.com/1486/24995573542_4ab85a5160_b.jpg",
+    "creator": "*Siddiqi*",
+    "license": "pdm",
+    "title": "Seekh Kebab - Pakistani Style"
+  },
+  "sweet-lassi": {
+    "slug": "sweet-lassi",
+    "file": "sweet-lassi.jpg",
+    "size_kb": 110,
+    "source": "https://live.staticflickr.com/2480/3689411394_f9dd8c698d_b.jpg",
+    "creator": "svacher",
+    "license": "by-nc-nd",
+    "title": "sweet lassi cupcakes ~ nom nom"
+  },
+  "gajar-ka-halwa": {
+    "slug": "gajar-ka-halwa",
+    "file": "gajar-ka-halwa.jpg",
+    "size_kb": 163,
+    "source": "https://live.staticflickr.com/5487/9537397995_c94c7cdc3d_b.jpg",
+    "creator": "Sandip Bhattacharya",
+    "license": "by",
+    "title": "Gajar ka halwa icecream in a waffle cone! #natural #icecream"
+  },
+  "keema-paratha": {
+    "slug": "keema-paratha",
+    "file": "keema-paratha.jpg",
+    "size_kb": 142,
+    "source": "https://live.staticflickr.com/111/307609946_4e208df33e_b.jpg",
+    "creator": "Tiny Banquet Committee",
+    "license": "by-nc-sa",
+    "title": "keema paratha with coriander chutney"
+  },
+  "kashmiri-chai": {
+    "slug": "kashmiri-chai",
+    "file": "kashmiri-chai.jpg",
+    "size_kb": 30,
+    "source": "https://live.staticflickr.com/3402/4604116906_fc9a074c53.jpg",
+    "creator": "wheresaddie",
+    "license": "by-nc-nd",
+    "title": "warm kashmiri chai and rain"
+  },
+  "beef-biryani": {
+    "slug": "beef-biryani",
+    "file": "beef-biryani.jpg",
+    "size_kb": 132,
+    "source": "https://live.staticflickr.com/3502/3989754352_1c1908b823_b.jpg",
+    "creator": "M\u00e4rc\u00f9",
+    "license": "by-sa",
+    "title": "Beef Biryani (Roadoram Restaurant). Perfekt."
+  },
+  "chicken-malai-boti": {
+    "slug": "chicken-malai-boti",
+    "file": "chicken-malai-boti.jpg",
+    "size_kb": 158,
+    "source": "https://live.staticflickr.com/3385/3643748470_64219aa7b0_b.jpg",
+    "creator": "Ubermensch Doppelganger",
+    "license": "by-nc-sa",
+    "title": "Kebabs, Kebabs, Kebabs"
+  },
+  "palak-paneer": {
+    "slug": "palak-paneer",
+    "file": "palak-paneer.jpg",
+    "size_kb": 137,
+    "source": "https://live.staticflickr.com/2188/1517531815_d2551acc04_b.jpg",
+    "creator": "rovingI",
+    "license": "by",
+    "title": "Palak Paneer (Pureed Spinach with cottage cheese)"
+  },
+  "mix-sabzi": {
+    "slug": "mix-sabzi",
+    "file": "mix-sabzi.jpg",
+    "size_kb": 189,
+    "source": "https://live.staticflickr.com/8243/8579756593_004761f087_b.jpg",
+    "creator": "asirap",
+    "license": "by-nc-sa",
+    "title": "Kookoo sabzeh"
+  },
+  "mango-lassi": {
+    "slug": "mango-lassi",
+    "file": "mango-lassi.jpg",
+    "size_kb": 72,
+    "source": "https://live.staticflickr.com/2752/4142353694_e5697e154a_b.jpg",
+    "creator": "joo0ey",
+    "license": "by",
+    "title": "Mango Lassi"
+  },
+  "kheer": {
+    "slug": "kheer",
+    "file": "kheer.jpg",
+    "size_kb": 173,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/55/Making_of_Kheer.jpg",
+    "creator": "Kalyan Kumar",
+    "license": "by-sa",
+    "title": "Making of Kheer"
+  },
+  "gulab-jamun": {
+    "slug": "gulab-jamun",
+    "file": "gulab-jamun.jpg",
+    "size_kb": 163,
+    "source": "https://live.staticflickr.com/5566/14947226819_004da9b652_b.jpg",
+    "creator": "Swallowtail Garden Seeds",
+    "license": "pdm",
+    "title": "Rose apple. Gulab Jamun. Syzygium jambos. Related to guava, looks similar to some guavas. Ripe fruit has strong floral scent. Flavor is highly variable among cultivated varieties. Herbier ge\u0301ne\u0301ral de l\u2019amateur. Deuxie\u0300me Se\u0301rie, vol. 2 (1839-50)"
+  },
+  "zarda": {
+    "slug": "zarda",
+    "file": "zarda.jpg",
+    "size_kb": 176,
+    "source": "https://live.staticflickr.com/8430/7813690766_3e2d2f657a_b.jpg",
+    "creator": "NA.dir",
+    "license": "by-nc-nd",
+    "title": "Zarda"
+  },
+  "samosa-chaat": {
+    "slug": "samosa-chaat",
+    "file": "samosa-chaat.jpg",
+    "size_kb": 137,
+    "source": "https://live.staticflickr.com/2077/1561982625_36e5b2aae3_b.jpg",
+    "creator": "abbyladybug",
+    "license": "by-nc",
+    "title": "Samosa Chaat"
+  },
+  "dahi-bhalla": {
+    "slug": "dahi-bhalla",
+    "file": "dahi-bhalla.jpg",
+    "size_kb": 291,
+    "source": "https://live.staticflickr.com/3026/2931501965_b130bf2596_b.jpg",
+    "creator": "Kaustav Bhattacharya",
+    "license": "by-nc-nd",
+    "title": "Rose vegetarian: dahi bhalla chaat"
+  },
+  "family-deal": {
+    "slug": "family-deal",
+    "file": "family-deal.jpg",
+    "size_kb": 70,
+    "source": "https://live.staticflickr.com/30/66271934_e39e7c6da4.jpg",
+    "reuse_of": "chicken-biryani.jpg"
+  },
+  "breakfast-combo": {
+    "slug": "breakfast-combo",
+    "file": "breakfast-combo.jpg",
+    "size_kb": 70,
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Nihari_%26_Halwa_Puri_-_Breakfast_of_every_Lahori.jpg",
+    "reuse_of": "halwa-puri.jpg"
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout : Pakwaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name"><span class="js-brand">Pakwaan</span></span>
+      <span class="brand-urdu js-urdu">گھر کا کھانا، اب آن لائن</span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu">Menu</button>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="breakfast.html">Breakfast</a>
+      <a href="lunch.html">Lunch</a>
+      <a href="track.html">Track Order</a>
+      <a href="wishlist.html" class="cart-link">Wishlist <span class="cart-badge" data-wishlist-count style="display:none">0</span></a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html" class="cart-link">Cart <span class="cart-badge" data-cart-count style="display:none">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div id="checkout-wrap">
+      <div class="section-head">
+        <div class="kicker">Almost there</div>
+        <h2>Checkout</h2>
+        <p>Fill in your details and place your order. No account needed.</p>
+      </div>
+      <div class="cart-layout">
+        <form class="form-card" id="checkout-form" novalidate>
+          <h2>Delivery Details</h2>
+          <p class="form-sub">We deliver across Islamabad in about 45 minutes.</p>
+          <div class="field" id="field-name">
+            <label for="name">Full name</label>
+            <input type="text" id="name" placeholder="For example: Muhammad Hayyan Khan" autocomplete="name">
+            <div class="error">Please enter your full name.</div>
+          </div>
+          <div class="field" id="field-phone">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="03XX-XXXXXXX" autocomplete="tel">
+            <div class="error">Please enter a valid phone number.</div>
+          </div>
+          <div class="field">
+            <label>How would you like your order?</label>
+            <div class="radio-group">
+              <label class="radio-card"><input type="radio" name="fulfilment" value="delivery" checked><span><b>Home Delivery</b><span>Rs 150, free above Rs 1,500</span></span></label>
+              <label class="radio-card"><input type="radio" name="fulfilment" value="pickup"><span><b>Pickup</b><span>Collect from F-7 Markaz</span></span></label>
+            </div>
+          </div>
+          <div class="field" id="field-address">
+            <label for="address">Delivery address</label>
+            <input type="text" id="address" placeholder="House, street, sector, Islamabad" autocomplete="street-address">
+            <div class="error">Please enter your full delivery address.</div>
+          </div>
+          <div class="field">
+            <label>Payment method</label>
+            <div class="radio-group">
+              <label class="radio-card"><input type="radio" name="payment" value="cod" checked><span><b>Cash on Delivery</b><span>Pay when your food arrives</span></span></label>
+              <label class="radio-card"><input type="radio" name="payment" value="online"><span><b>Online Payment</b><span>JazzCash, Easypaisa or bank transfer</span></span></label>
+            </div>
+            <p id="online-note" style="display:none;margin-top:10px;font-size:13px;color:var(--muted)">After placing the order, we will send you the JazzCash or Easypaisa number on WhatsApp for payment.</p>
+          </div>
+          <button class="btn btn-green btn-block" type="submit">Place Order</button>
+        </form>
+        <div class="summary-card" id="checkout-summary"></div>
+      </div>
+    </div>
+
+    <div class="confirm-card" id="order-confirmation" style="display:none">
+      <h2>Order Placed. Thank You.</h2>
+      <p>Your order is confirmed and the kitchen has started cooking.</p>
+      <div class="order-id" id="confirm-order-id">DS-0000</div>
+      <div class="confirm-lines">
+        <div class="summary-row"><span>Name</span><span id="confirm-name"></span></div>
+        <div class="summary-row"><span>Order type</span><span id="confirm-fulfilment"></span></div>
+        <div class="summary-row"><span>Payment</span><span id="confirm-payment"></span></div>
+        <div class="summary-row"><span>Total</span><span id="confirm-total"></span></div>
+      </div>
+      <p id="confirm-eta" style="color:var(--muted);margin-bottom:20px"></p>
+      <p><a class="btn" id="confirm-track-link" href="track.html">Track Your Order</a></p>
+      <p style="margin-top:12px"><a href="shop.html">Back to the Menu</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h3><span class="js-brand">Pakwaan</span></h3>
+      <p class="footer-urdu js-urdu">گھر کا کھانا، اب آن لائن</p>
+      <p><span class="js-tagline">Har pakwaan, ghar jaisa</span>. Fresh desi food, cooked in small batches and delivered hot to your door.</p>
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <input type="email" id="newsletter-email" placeholder="Your email for weekly deals" aria-label="Email for newsletter">
+        <button class="btn btn-small" type="submit">Subscribe</button>
+      </form>
+      <div class="news-msg" id="newsletter-msg"></div>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop All Dishes</a></li>
+        <li><a href="breakfast.html">Breakfast Menu</a></li>
+        <li><a href="lunch.html">Lunch Menu</a></li>
+        <li><a href="wishlist.html">My Wishlist</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="track.html">Track Order</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="cart.html">My Cart</a></li>
+        <li><a href="about.html">About Pakwaan</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit Us</h4>
+      <p><span class="js-address">Street 7, F-7 Markaz, Islamabad</span><br>Phone: <span class="js-phone">0300-1234567</span><br>Email: <span class="js-email">hello@pakwaan.pk</span><br>Hours: <span class="js-hours">8:00 AM - 11:00 PM, every day</span></p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 <span class="js-brand">Pakwaan</span>. All rights reserved. Made with care in Islamabad.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/wishlist.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
