@@ -14,6 +14,11 @@
     toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
   }
 
+  /* Translation helper: t() lives in ui.js (loaded before main.js). */
+  function tr(key, fallback) {
+    return (typeof window.t === "function") ? window.t(key) : fallback;
+  }
+
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -39,9 +44,9 @@
   function wishBtn(p, large) {
     var active = Wishlist.has(p.slug) ? " active" : "";
     var cls = large ? "wish-btn wish-btn-large" : "wish-btn";
-    var label = Wishlist.has(p.slug) ? "Saved to Wishlist" : "Save to Wishlist";
+    var label = Wishlist.has(p.slug) ? tr("btn.saved_wish", "Saved to Wishlist") : tr("btn.save_wish", "Save to Wishlist");
     return '<button type="button" class="' + cls + active + '" data-wish="' + p.slug + '" aria-label="' + label + '">' +
-      (large ? (Wishlist.has(p.slug) ? "♥ Saved to Wishlist" : "♡ Save to Wishlist") : "♥") + '</button>';
+      (large ? (Wishlist.has(p.slug) ? "♥ " + tr("btn.saved_wish", "Saved to Wishlist") : "♡ " + tr("btn.save_wish", "Save to Wishlist")) : "♥") + '</button>';
   }
 
   function cardHtml(p) {
@@ -60,7 +65,7 @@
           '<div class="card-foot">' +
             '<span class="price">' + formatPrice(p.price) + '</span>' +
           '</div>' +
-          '<div style="margin-top:12px"><button class="btn btn-small btn-block" data-add="' + p.slug + '">Add to Cart</button></div>' +
+          '<div style="margin-top:12px"><button class="btn btn-small btn-block" data-add="' + p.slug + '">' + tr("btn.add", "Add to Cart") + '</button></div>' +
         '</div>' +
       '</article>';
   }
@@ -74,7 +79,7 @@
           '<p class="menu-desc">' + esc(p.desc) + '</p>' +
           '<div class="menu-meta"><span class="stars">' + starString(p.rating) + ' ' + p.rating.toFixed(1) + ' (' + p.reviews + ' reviews)</span><span>' + vegDot(p) + '</span><span>' + esc(p.prep) + '</span><span class="' + spiceClass(p.spice) + '">' + esc(p.spice) + '</span></div>' +
         '</div>' +
-        '<div class="menu-price"><span class="price">' + formatPrice(p.price) + '</span><button class="btn btn-small" data-add="' + p.slug + '">Add to Cart</button></div>' +
+        '<div class="menu-price"><span class="price">' + formatPrice(p.price) + '</span><button class="btn btn-small" data-add="' + p.slug + '">' + tr("btn.add", "Add to Cart") + '</button></div>' +
       '</div>';
   }
 
@@ -109,7 +114,7 @@
         var added = Wishlist.toggle(slug);
         wish.classList.toggle("active", added);
         if (wish.classList.contains("wish-btn-large")) {
-          wish.textContent = added ? "♥ Saved to Wishlist" : "♡ Save to Wishlist";
+          wish.textContent = added ? "♥ " + tr("btn.saved_wish", "Saved to Wishlist") : "♡ " + tr("btn.save_wish", "Save to Wishlist");
         }
         if (wp) { showToast(added ? wp.name + " saved to wishlist" : wp.name + " removed from wishlist"); }
       }
@@ -126,6 +131,7 @@
     initFaq();
     initContact();
     initNewsletter();
+    initCombo();
   });
 
   /* ---------- Home ---------- */
@@ -268,21 +274,25 @@
         '<div class="pd-rating"><span class="stars">' + starString(p.rating) + '</span><span>' + p.rating.toFixed(1) + ' (' + p.reviews + ' reviews)</span><span>' + vegDot(p) + '</span></div>' +
         '<p class="pd-desc">' + esc(p.desc) + '</p>' +
         '<div class="pd-facts">' +
-          '<div class="pd-fact"><b>' + esc(p.prep) + '</b><span>Prep time</span></div>' +
-          '<div class="pd-fact"><b>' + esc(p.spice) + '</b><span>Spice level</span></div>' +
-          '<div class="pd-fact"><b>' + esc(p.category) + '</b><span>Category</span></div>' +
+          '<div class="pd-fact"><b>' + esc(p.prep) + '</b><span>' + tr("pd.prep", "Prep time") + '</span></div>' +
+          '<div class="pd-fact"><b>' + esc(p.spice) + '</b><span>' + tr("pd.spice", "Spice level") + '</span></div>' +
+          '<div class="pd-fact"><b>' + esc(p.category) + '</b><span>' + tr("pd.category", "Category") + '</span></div>' +
         '</div>' +
-        '<div class="pd-ingredients"><h3>Ingredients</h3><ul>' +
+        '<div class="pd-ingredients"><h3>' + tr("pd.ingredients", "Ingredients") + '</h3><ul>' +
           p.ingredients.map(function (ing) { return "<li>" + esc(ing) + "</li>"; }).join("") +
         '</ul></div>' +
+        '<div class="nutrition-box"><h3>' + tr("pd.nutrition", "Nutrition (approximate)") + '</h3>' +
+          '<div class="nutrition-row"><div><b>' + p.cal + '</b><span>' + tr("pd.calories", "Calories") + '</span></div>' +
+          '<div><b>' + p.protein + ' g</b><span>' + tr("pd.protein", "Protein") + '</span></div></div>' +
+          '<p class="nutrition-note">' + tr("pd.per_serving", "Approximate values per serving.") + '</p></div>' +
         '<div class="pd-buy">' +
           '<span class="price">' + formatPrice(p.price) + '</span>' +
           '<div class="qty-control"><button type="button" id="qty-minus" aria-label="Decrease quantity">-</button><span id="qty-value">1</span><button type="button" id="qty-plus" aria-label="Increase quantity">+</button></div>' +
-          '<button class="btn btn-green" id="pd-add">Add to Cart</button>' +
+          '<button class="btn btn-green" id="pd-add">' + tr("btn.add", "Add to Cart") + '</button>' +
           wishBtn(p, true) +
         '</div>' +
-        '<p style="margin-top:14px;font-size:13.5px;color:var(--muted)">Free delivery on orders above Rs 1,500. Use code DASTAR10 for 10% off.</p>' +
-        '<div style="margin-top:22px"><h3 style="font-size:19px;margin-bottom:4px">What customers say</h3><div class="review-list">' + reviewsHtml + '</div></div>' +
+        '<p style="margin-top:14px;font-size:13.5px;color:var(--muted)">' + tr("pd.delivery_note", "Free delivery on orders above Rs 1,500. Use code DASTAR10 for 10% off.") + '</p>' +
+        '<div style="margin-top:22px"><h3 style="font-size:19px;margin-bottom:4px">' + tr("pd.reviews", "What customers say") + '</h3><div class="review-list">' + reviewsHtml + '</div></div>' +
       '</div>';
 
     var qtyEl = document.getElementById("qty-value");
@@ -320,6 +330,105 @@
     if (countEl) { countEl.textContent = items.length + " dishes, made fresh to order"; }
   }
 
+  /* ---------- Build your own combo ---------- */
+  var COMBO_DRINKS = ["sweet-lassi", "mango-lassi", "doodh-patti", "kashmiri-chai"];
+  var COMBO_DESSERTS = ["gajar-ka-halwa", "kheer", "gulab-jamun", "zarda"];
+
+  function initCombo() {
+    var root = document.getElementById("combo-builder");
+    if (!root) { return; }
+    var mains = PRODUCTS.filter(function (p) { return p.category === "Lunch"; });
+    var drinks = COMBO_DRINKS.map(getProduct).filter(Boolean);
+    var desserts = COMBO_DESSERTS.map(getProduct).filter(Boolean);
+    var sel = { main: mains[0].slug, drink: drinks[0].slug, dessert: desserts[0].slug };
+    var summaryEl = document.getElementById("combo-summary");
+    var addBtn = document.getElementById("combo-add");
+
+    function optionHtml(p, slot) {
+      return '<button type="button" class="combo-option" data-slot="' + slot + '" data-slug="' + p.slug + '">' +
+        '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">' +
+        '<span><b>' + esc(p.name) + '</b><span class="price">' + formatPrice(p.price) + '</span></span>' +
+      '</button>';
+    }
+
+    function markSelected() {
+      root.querySelectorAll(".combo-option").forEach(function (btn) {
+        var slot = btn.getAttribute("data-slot");
+        btn.classList.toggle("selected", btn.getAttribute("data-slug") === sel[slot]);
+      });
+    }
+
+    function bundlePrice() {
+      var original = getProduct(sel.main).price + getProduct(sel.drink).price + getProduct(sel.dessert).price;
+      var price = Math.round(original * 0.9);
+      return { original: original, price: price, saved: original - price };
+    }
+
+    function renderSummary() {
+      if (!summaryEl) { return; }
+      var main = getProduct(sel.main);
+      var drink = getProduct(sel.drink);
+      var dessert = getProduct(sel.dessert);
+      var b = bundlePrice();
+      summaryEl.innerHTML = '<h2>' + tr("combo.your_combo", "Your Combo") + '</h2>' +
+        '<div class="summary-row"><span>' + esc(main.name) + '</span><span>' + formatPrice(main.price) + '</span></div>' +
+        '<div class="summary-row"><span>' + esc(drink.name) + '</span><span>' + formatPrice(drink.price) + '</span></div>' +
+        '<div class="summary-row"><span>' + esc(dessert.name) + '</span><span>' + formatPrice(dessert.price) + '</span></div>' +
+        '<div class="summary-row"><span>' + tr("combo.original", "Original price") + '</span><span><s>' + formatPrice(b.original) + '</s></span></div>' +
+        '<div class="summary-row"><span>' + tr("combo.you_save", "You save") + '</span><span>- ' + formatPrice(b.saved) + '</span></div>' +
+        '<div class="summary-row total"><span>' + tr("combo.bundle_price", "Bundle price") + '</span><span>' + formatPrice(b.price) + '</span></div>';
+    }
+
+    function renderOptions() {
+      var mEl = document.getElementById("combo-mains");
+      var dEl = document.getElementById("combo-drinks");
+      var sEl = document.getElementById("combo-desserts");
+      if (mEl) { mEl.innerHTML = mains.map(function (p) { return optionHtml(p, "main"); }).join(""); }
+      if (dEl) { dEl.innerHTML = drinks.map(function (p) { return optionHtml(p, "drink"); }).join(""); }
+      if (sEl) { sEl.innerHTML = desserts.map(function (p) { return optionHtml(p, "dessert"); }).join(""); }
+      markSelected();
+      renderSummary();
+    }
+
+    root.addEventListener("click", function (e) {
+      var opt = e.target.closest(".combo-option");
+      if (!opt) { return; }
+      sel[opt.getAttribute("data-slot")] = opt.getAttribute("data-slug");
+      markSelected();
+      renderSummary();
+    });
+
+    if (addBtn) {
+      addBtn.addEventListener("click", function () {
+        var main = getProduct(sel.main);
+        var drink = getProduct(sel.drink);
+        var dessert = getProduct(sel.dessert);
+        var b = bundlePrice();
+        var bundle = {
+          slug: "bundle-" + Date.now(),
+          name: "My Combo: " + main.name + " + " + drink.name + " + " + dessert.name,
+          price: b.price,
+          img: main.img,
+          category: "Combos",
+          badge: "My Combo",
+          spice: main.spice,
+          prep: "30 min",
+          rating: 5,
+          reviews: 0,
+          veg: main.veg && drink.veg && dessert.veg,
+          desc: "Your own combo: " + main.name + " with " + drink.name + " and " + dessert.name + ", with a 10% bundle discount.",
+          ingredients: main.ingredients.concat(drink.ingredients, dessert.ingredients),
+          sampleReviews: []
+        };
+        saveBundle(bundle);
+        Cart.add(bundle.slug, 1);
+        showToast("Your combo was added to the cart");
+      });
+    }
+
+    renderOptions();
+  }
+
   /* ---------- Cart page ---------- */
   function initCartPage() {
     var listEl = document.getElementById("cart-items");
@@ -331,7 +440,7 @@
       var t = Cart.totals();
 
       if (items.length === 0) {
-        listEl.innerHTML = '<div class="empty-state"><h3>Your cart is empty</h3><p>Add some dishes from the menu and they will show up here.</p><p style="margin-top:16px"><a class="btn" href="shop.html">Browse the Menu</a></p></div>';
+        listEl.innerHTML = '<div class="empty-state"><h3>Your cart is empty</h3><p>Add some dishes from the menu and they will show up here.</p><p style="margin-top:16px"><a class="btn" href="shop.html">' + tr("btn.browse", "Browse the Menu") + '</a></p></div>';
       } else {
         listEl.innerHTML = items.map(function (it) {
           return '' +
@@ -342,7 +451,7 @@
                 '<div class="unit-price">' + formatPrice(it.product.price) + ' each</div>' +
                 '<div style="margin-top:8px;display:flex;gap:12px;align-items:center">' +
                   '<div class="qty-control"><button type="button" data-dec="' + it.product.slug + '" aria-label="Decrease quantity">-</button><span>' + it.qty + '</span><button type="button" data-inc="' + it.product.slug + '" aria-label="Increase quantity">+</button></div>' +
-                  '<button class="remove-link" data-remove="' + it.product.slug + '">Remove</button>' +
+                  '<button class="remove-link" data-remove="' + it.product.slug + '">' + tr("btn.remove", "Remove") + '</button>' +
                 '</div>' +
               '</div>' +
               '<div class="line-total">' + formatPrice(it.product.price * it.qty) + '</div>' +
@@ -352,7 +461,7 @@
 
       var promoRow = "";
       if (t.discount > 0) {
-        promoRow = '<div class="summary-row"><span>Promo (DASTAR10)</span><span>- ' + formatPrice(t.discount) + '</span></div>';
+        promoRow = '<div class="summary-row"><span>' + tr("sum.promo", "Promo (DASTAR10)") + '</span><span>- ' + formatPrice(t.discount) + '</span></div>';
       }
       var deliveryCell = t.subtotal === 0 ? formatPrice(0)
         : (t.delivery === 0 ? '<span class="free">FREE</span>' : formatPrice(t.delivery));
@@ -375,14 +484,14 @@
       }
 
       summaryEl.innerHTML = note + progressHtml +
-        '<h2>Order Summary</h2>' +
-        '<div class="summary-row"><span>Subtotal</span><span>' + formatPrice(t.subtotal) + '</span></div>' +
+        '<h2>' + tr("sum.title", "Order Summary") + '</h2>' +
+        '<div class="summary-row"><span>' + tr("sum.subtotal", "Subtotal") + '</span><span>' + formatPrice(t.subtotal) + '</span></div>' +
         promoRow +
-        '<div class="summary-row"><span>Delivery</span><span>' + deliveryCell + '</span></div>' +
-        '<div class="summary-row total"><span>Total</span><span>' + formatPrice(t.total) + '</span></div>' +
-        '<div class="promo-box"><input type="text" id="promo-input" placeholder="Promo code" value="' + (Cart.promoApplied() ? PROMO_CODE : "") + '"><button class="btn btn-small" id="promo-apply" type="button">Apply</button></div>' +
+        '<div class="summary-row"><span>' + tr("sum.delivery", "Delivery") + '</span><span>' + deliveryCell + '</span></div>' +
+        '<div class="summary-row total"><span>' + tr("sum.total", "Total") + '</span><span>' + formatPrice(t.total) + '</span></div>' +
+        '<div class="promo-box"><input type="text" id="promo-input" placeholder="Promo code" value="' + (Cart.promoApplied() ? PROMO_CODE : "") + '"><button class="btn btn-small" id="promo-apply" type="button">' + tr("btn.apply", "Apply") + '</button></div>' +
         '<div class="promo-msg" id="promo-msg">' + (Cart.promoApplied() ? "DASTAR10 applied: 10% off." : "") + '</div>' +
-        '<a class="btn btn-green btn-block" id="go-checkout" href="checkout.html"' + (items.length === 0 ? ' style="pointer-events:none;opacity:0.5"' : "") + '>Proceed to Checkout</a>';
+        '<a class="btn btn-green btn-block" id="go-checkout" href="checkout.html"' + (items.length === 0 ? ' style="pointer-events:none;opacity:0.5"' : "") + '>' + tr("btn.checkout", "Proceed to Checkout") + '</a>';
 
       var promoInput = document.getElementById("promo-input");
       var promoBtn = document.getElementById("promo-apply");
@@ -478,6 +587,12 @@
       var address = addressInput.value.trim();
       var fulfilment = form.querySelector('input[name="fulfilment"]:checked').value;
       var payment = form.querySelector('input[name="payment"]:checked').value;
+      var slotDayEl = form.querySelector('input[name="slot-day"]:checked');
+      var slotTimeEl = form.querySelector('input[name="slot-time"]:checked');
+      var slot = {
+        day: slotDayEl ? slotDayEl.value : "Today",
+        time: slotTimeEl ? slotTimeEl.value : "6:00 - 9:00 PM"
+      };
 
       var ok = true;
       ok = setInvalid("name", name.length < 3) && ok;
@@ -497,6 +612,7 @@
         address: fulfilment === "delivery" ? address : "Pickup from " + BRAND.name + " kitchen",
         fulfilment: fulfilment,
         payment: payment,
+        slot: slot,
         status: "Received",
         items: items.map(function (it) { return { slug: it.product.slug, name: it.product.name, price: it.product.price, qty: it.qty }; }),
         totals: t,
@@ -515,6 +631,8 @@
         document.getElementById("confirm-name").textContent = name;
         document.getElementById("confirm-fulfilment").textContent = fulfilment === "delivery" ? "Home delivery" : "Pickup";
         document.getElementById("confirm-payment").textContent = payment === "cod" ? "Cash on Delivery" : "Online Payment";
+        var confirmSlot = document.getElementById("confirm-slot");
+        if (confirmSlot) { confirmSlot.textContent = slot.day + ", " + slot.time; }
         document.getElementById("confirm-total").textContent = formatPrice(t.total);
         document.getElementById("confirm-eta").textContent = fulfilment === "delivery" ? "Your food will arrive in about 45 minutes." : "Your order will be ready for pickup in about 30 minutes.";
         var trackLink = document.getElementById("confirm-track-link");
@@ -575,6 +693,7 @@
           '<div class="summary-row"><span>Customer</span><span>' + esc(order.name) + '</span></div>' +
           '<div class="summary-row"><span>Status</span><span><b>' + status + '</b></span></div>' +
           '<div class="summary-row"><span>' + (order.fulfilment === "delivery" ? "Delivery to" : "Pickup") + '</span><span>' + esc(order.address) + '</span></div>' +
+          (order.slot ? '<div class="summary-row"><span>Delivery slot</span><span>' + esc(order.slot.day) + ", " + esc(order.slot.time) + '</span></div>' : "") +
           itemsHtml +
           '<div class="summary-row total"><span>Total</span><span>' + formatPrice(order.totals.total) + '</span></div>' +
         '</div>' +

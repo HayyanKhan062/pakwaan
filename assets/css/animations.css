@@ -1,0 +1,233 @@
+/* Pakwaan animations: animate.css (vendored) plus small custom keyframes.
+   All motion respects prefers-reduced-motion (see the bottom of this file). */
+
+/* ---------- Page load: body fade-in ---------- */
+@keyframes pk-body-in { from { opacity: 0; } to { opacity: 1; } }
+body { animation: pk-body-in 0.55s ease both; }
+
+/* ---------- Scroll reveals (AOS-style, driven by animations.js) ---------- */
+.reveal { opacity: 0; transform: translateY(24px); }
+.reveal.revealed { opacity: 1; transform: none; }
+
+/* ---------- Hover: cards lift, images zoom, buttons lift, nav underline ---------- */
+.card-img-wrap img { transition: transform 0.5s ease; }
+.card:hover { transform: translateY(-8px); }
+.card:hover .card-img-wrap img { transform: scale(1.07); }
+.menu-item, .step, .testi, .diff-card, .cat-tile {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.menu-item:hover, .step:hover, .testi:hover, .diff-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.btn { position: relative; overflow: hidden; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(0.96); }
+.main-nav a { position: relative; }
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--saffron);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.main-nav a:hover::after { transform: scaleX(1); }
+
+/* ---------- Fly to cart ---------- */
+.fly-img {
+  position: fixed;
+  z-index: 200;
+  border-radius: 12px;
+  pointer-events: none;
+  object-fit: cover;
+  box-shadow: var(--shadow-lg);
+  transition: left 0.7s cubic-bezier(0.5, -0.1, 0.3, 1),
+    top 0.7s cubic-bezier(0.5, -0.1, 0.3, 1),
+    width 0.7s cubic-bezier(0.5, -0.1, 0.3, 1),
+    height 0.7s cubic-bezier(0.5, -0.1, 0.3, 1),
+    opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* ---------- Cart and wishlist badge pop ---------- */
+@keyframes pk-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.65); }
+  100% { transform: scale(1); }
+}
+.cart-badge.pop { animation: pk-pop 0.45s ease; }
+
+/* ---------- Deal countdown tick pulse and banner shimmer ---------- */
+.deal-bar { position: relative; overflow: hidden; }
+.deal-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  animation: pk-shimmer 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pk-shimmer {
+  0% { left: -140px; }
+  60%, 100% { left: 110%; }
+}
+@keyframes pk-tick {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+.countdown { display: inline-block; }
+.countdown.tick { animation: pk-tick 0.3s ease; }
+
+/* ---------- Button ripple ---------- */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: pk-ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes pk-ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ---------- Toast slide-in ---------- */
+@keyframes pk-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(24px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+.toast.show { animation: pk-toast-in 0.35s ease both; }
+
+/* ---------- Home marquee strip ---------- */
+.marquee {
+  overflow: hidden;
+  background: var(--brown);
+  color: #FFF7E6;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: pk-marquee 30s linear infinite;
+  will-change: transform;
+}
+.marquee-track span { padding: 0 10px; font-size: 14px; letter-spacing: 0.3px; }
+.marquee-track b { color: var(--saffron); font-weight: 600; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes pk-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Order tracking: pulsing current step and filling connector ---------- */
+.track-steps { position: relative; }
+.track-fill {
+  position: absolute;
+  left: 19px;
+  top: 20px;
+  width: 2px;
+  background: var(--green);
+  height: 0;
+  transition: height 1s ease;
+  z-index: 1;
+}
+@keyframes pk-dot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+  70% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+.track-step.current .track-dot { animation: pk-dot-pulse 1.6s ease-in-out infinite; }
+
+/* ---------- Sticky header shrink on scroll ---------- */
+.site-header { transition: box-shadow 0.3s ease; }
+.header-inner { transition: padding 0.3s ease; }
+.site-header.scrolled { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+.site-header.scrolled .header-inner { padding-top: 6px; padding-bottom: 6px; }
+
+/* ---------- Checkout success check ---------- */
+.success-check {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #FFFFFF;
+  font-size: 40px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+/* ---------- FAQ smooth open and close ---------- */
+.faq-a {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  transition: max-height 0.45s ease, padding 0.45s ease;
+}
+.faq-item.open .faq-a { max-height: 320px; padding-bottom: 18px; }
+.faq-q::after { transition: transform 0.3s ease; }
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+/* ---------- Images fade in on load ---------- */
+.fade-img { opacity: 0; transition: opacity 0.6s ease; }
+.fade-img.loaded { opacity: 1; }
+
+/* ---------- Back to top ---------- */
+#back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--brown);
+  color: #FFF7E6;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 90;
+}
+#back-to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+#back-to-top:hover { background: var(--saffron-dark); }
+
+/* ---------- Surprise Me shuffle shake ---------- */
+@keyframes pk-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.surprise-shake { animation: pk-shake 0.45s ease infinite; }
+
+/* ---------- Reduced motion: minimise or disable animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track { animation: none !important; }
+  .deal-bar::after { display: none; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .fade-img { opacity: 1 !important; }
+}

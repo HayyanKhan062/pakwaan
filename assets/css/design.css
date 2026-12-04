@@ -1,0 +1,253 @@
+/* Pakwaan design polish: desi pattern, section flourishes, richer cards,
+   chef's picks carousel, dark mode, combo builder and nutrition styles.
+   Same colours and fonts as before; nothing here changes the layout grid. */
+
+:root {
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 6c10 10 22 20 22 34a22 22 0 1 1-44 0c0-9 5-15 11-21 4-4 7-8 11-13z' fill='none' stroke='%23D97706' stroke-opacity='0.10' stroke-width='1.5'/%3E%3Ccircle cx='36' cy='40' r='7' fill='none' stroke='%23D97706' stroke-opacity='0.10' stroke-width='1.5'/%3E%3Ccircle cx='36' cy='40' r='2' fill='%23D97706' fill-opacity='0.10'/%3E%3C/svg%3E");
+  --divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' viewBox='0 0 240 24'%3E%3Cline x1='0' y1='12' x2='100' y2='12' stroke='%23D97706' stroke-width='1.5'/%3E%3Cline x1='140' y1='12' x2='240' y2='12' stroke='%23D97706' stroke-width='1.5'/%3E%3Cpath d='M120 2c6 4 10 7 10 10a10 10 0 1 1-20 0c0-3 4-6 10-10z' fill='%23F59E0B'/%3E%3Ccircle cx='120' cy='12' r='3' fill='%23FFF7E6'/%3E%3C/svg%3E");
+}
+
+/* ---------- Desi pattern in hero and page heroes, and as dividers ---------- */
+.hero {
+  background-image: var(--pattern), linear-gradient(135deg, var(--cream) 0%, var(--cream-deep) 100%);
+  background-size: 72px 72px, auto;
+}
+.page-hero {
+  background-image: var(--pattern), linear-gradient(135deg, var(--brown) 0%, #5D4037 100%);
+  background-size: 72px 72px, auto;
+}
+.pattern-divider {
+  height: 24px;
+  background: var(--divider) center / 240px 24px no-repeat;
+  opacity: 0.85;
+  margin: 8px auto 0;
+  max-width: 1120px;
+}
+
+/* ---------- Section headers: Urdu accent plus saffron flourish ---------- */
+.section-head h2 { position: relative; padding-bottom: 16px; }
+.section-head h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--saffron), var(--saffron-dark));
+}
+.page-hero h1 { position: relative; padding-bottom: 14px; }
+.page-hero h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--saffron), var(--saffron-dark));
+}
+.urdu-word {
+  display: block;
+  font-family: 'Noto Nastaliq Urdu', serif;
+  color: var(--saffron-dark);
+  font-size: 19px;
+  line-height: 2.1;
+}
+
+/* ---------- Richer cards and gradient buttons ---------- */
+.card {
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(62, 39, 35, 0.06), 0 8px 24px rgba(62, 39, 35, 0.10), 0 16px 40px rgba(62, 39, 35, 0.06);
+}
+.card-body h3 { font-size: 20px; }
+.menu-item, .step, .testi, .diff-card, .info-card {
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(62, 39, 35, 0.06), 0 8px 24px rgba(62, 39, 35, 0.10), 0 16px 40px rgba(62, 39, 35, 0.05);
+}
+.btn { background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dark) 100%); }
+.btn-green { background: linear-gradient(135deg, #43A047 0%, var(--green) 100%); }
+.btn-outline { background: transparent; }
+
+/* ---------- Chef's picks carousel ---------- */
+.carousel-wrap { position: relative; }
+.carousel {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--saffron) var(--cream-deep);
+}
+.carousel .card { flex: 0 0 280px; scroll-snap-align: start; }
+.carousel-btn {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brown);
+  color: #FFF7E6;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+.carousel-btn.prev { left: -10px; }
+.carousel-btn.next { right: -10px; }
+.carousel-btn:hover { background: var(--saffron-dark); }
+
+/* ---------- Header toggles (dark mode and language) ---------- */
+.header-toggles { display: flex; gap: 8px; align-items: center; }
+.header-toggle {
+  background: rgba(255, 247, 230, 0.12);
+  border: 1px solid rgba(255, 247, 230, 0.4);
+  color: #FFF7E6;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+.header-toggle:hover { background: rgba(245, 158, 11, 0.28); }
+
+/* ---------- Footer extras: areas, hours, payment badges ---------- */
+.footer-extra {
+  border-top: 1px solid rgba(255, 247, 230, 0.18);
+  padding: 22px 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.footer-extra b { color: #FFF7E6; display: block; margin-bottom: 6px; font-size: 14px; }
+.footer-extra p { font-size: 13.5px; line-height: 1.7; }
+.pay-badge {
+  display: inline-block;
+  border: 1px solid rgba(255, 247, 230, 0.45);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin: 2px 4px 2px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #FFE082;
+}
+
+/* ---------- Build-your-own combo page ---------- */
+.combo-layout { display: grid; grid-template-columns: 1fr 320px; gap: 28px; align-items: start; }
+.combo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+.combo-col h3 { font-size: 21px; margin-bottom: 12px; }
+.combo-options { display: flex; flex-direction: column; gap: 10px; }
+.combo-option {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.combo-option:hover { transform: translateY(-2px); border-color: var(--saffron); }
+.combo-option.selected { border-color: var(--green); background: var(--green-soft); box-shadow: var(--shadow); }
+.combo-option img { width: 64px; height: 56px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+.combo-option b { display: block; color: var(--brown); font-size: 14.5px; }
+.combo-option .price { font-size: 15px; }
+.combo-summary { position: sticky; top: 90px; }
+
+/* ---------- Nutrition box on product pages ---------- */
+.nutrition-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+.nutrition-box h3 { font-size: 18px; margin-bottom: 10px; }
+.nutrition-row { display: flex; gap: 32px; }
+.nutrition-row b { display: block; font-family: 'Playfair Display', serif; font-size: 22px; color: var(--brown); }
+.nutrition-row span { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.nutrition-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+
+/* ---------- Dark mode: full palette adapted, not inverted ---------- */
+html.dark {
+  --cream: #1E150E;
+  --cream-deep: #251A10;
+  --white: #2A1D13;
+  --ink: #F2E6D4;
+  --muted: #C4AF97;
+  --line: #4A3524;
+  --brown-soft: #D8C3A5;
+  --green-soft: #1E2E1F;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+html.dark body { background: var(--cream); color: var(--ink); }
+html.dark h1, html.dark h2, html.dark h3, html.dark h4 { color: #F2E6D4; }
+html.dark .site-header, html.dark .site-footer { background: #170F0A; }
+html.dark .hero {
+  background-image: var(--pattern), linear-gradient(135deg, #241A12 0%, #2E2115 100%);
+  background-size: 72px 72px, auto;
+}
+html.dark .page-hero {
+  background-image: var(--pattern), linear-gradient(135deg, #170F0A 0%, #2A1B10 100%);
+  background-size: 72px 72px, auto;
+}
+html.dark .price, html.dark .line-total, html.dark .order-id,
+html.dark .pd-fact b, html.dark .testi footer, html.dark .field label,
+html.dark .radio-card b, html.dark .info-row b, html.dark .map-box b,
+html.dark .review-card footer, html.dark .summary-row.total,
+html.dark .hero-stats .stat b, html.dark .nutrition-row b,
+html.dark .combo-option b, html.dark .faq-q { color: #F2E6D4; }
+html.dark .btn-outline { color: #F2E6D4; border-color: #F2E6D4; }
+html.dark .btn-outline:hover { background: #F2E6D4; color: #1E150E; }
+html.dark .chip { border-color: #E9DCC8; color: #E9DCC8; }
+html.dark .chip.active, html.dark .chip:hover { background: #E9DCC8; color: #1E150E; }
+html.dark .field input, html.dark .field textarea, html.dark .field select,
+html.dark .search-box input, html.dark .sort-select, html.dark .promo-box input {
+  background: #241A12;
+  color: var(--ink);
+}
+html.dark .sort-select option { background: #2A1D13; }
+html.dark .hero-eyebrow, html.dark .free-delivery-note, html.dark .summary-row .free,
+html.dark .promo-msg.ok, html.dark .delivery-progress .dp-label b,
+html.dark .success-box h3 { color: #81C784; }
+html.dark .spice-hot { background: rgba(183, 28, 28, 0.28); color: #FF8A80; }
+html.dark .spice-medium { background: rgba(230, 81, 0, 0.24); color: #FFB74D; }
+html.dark .remove-link, html.dark .field .error, html.dark .promo-msg.err { color: #FF8A80; }
+html.dark .hero-tag b { color: #F2E6D4; }
+html.dark .marquee { background: #170F0A; }
+html.dark .deal-bar { background: #245A28; }
+html.dark .success-check { background: #43A047; }
+html.dark .combo-option.selected { background: #1E2E1F; }
+html.dark .wish-btn { background: rgba(42, 29, 19, 0.94); color: #E9DCC8; }
+html.dark .wish-btn-large { background: var(--white); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 900px) {
+  .combo-layout { grid-template-columns: 1fr; }
+  .combo-grid { grid-template-columns: 1fr; }
+  .combo-summary { position: static; }
+}
+@media (max-width: 560px) {
+  .carousel-btn { display: none; }
+  .carousel .card { flex-basis: 240px; }
+  .header-toggles { margin-left: auto; }
+  .footer-grid > div { min-width: 0; }
+  .newsletter-form input { min-width: 0; }
+}
