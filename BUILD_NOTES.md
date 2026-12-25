@@ -84,22 +84,16 @@ ingredients list, spice level, prep time, rating, review count and 2 sample revi
 
 ## Animation system (added 4 Dec 2026)
 
-Source repos (top GitHub animation libraries, researched 4 Dec 2026):
-animate-css/animate.css, 83,101 stars, cross-browser CSS animation library;
-michalsnik/aos, 28,046 stars, animate-on-scroll library. No top-tier
-food-template repo exists, so the system follows animate.css plus the AOS
-scroll-reveal pattern, all self-hosted, no CDN.
-
 - Page load: body fade-in on every page.
-- Hero: staggered entrance (eyebrow fadeInDown, headline fadeInUp, Urdu line
-  fadeIn, lead, buttons, stats, hero image zoomIn, hero tag).
-- Scroll reveals (AOS-style, IntersectionObserver): sections, product cards
+- Hero: staggered entrance (eyebrow fade-in-down, headline fade-in-up, Urdu line
+  fadeIn, lead, buttons, stats, hero image zoom-in, hero tag).
+- Scroll reveals (IntersectionObserver): sections, product cards
   with stagger, menu items, feature cards, testimonials, FAQ, info cards.
 - Hover: product cards lift with shadow plus image zoom, buttons lift, nav
   links underline slide.
 - Add to cart: the dish image flies to the cart icon, the cart badge pops
   (bounce) and a toast slides in.
-- Wishlist heart: heartBeat pop on click.
+- Wishlist heart: heartbeat pop on click.
 - Animated counters: home stats (28 dishes, 4.8 rating, 45 min) count up
   when visible.
 - Deal banner: countdown timer pulses, banner has a subtle shimmer.
@@ -109,7 +103,7 @@ scroll-reveal pattern, all self-hosted, no CDN.
 - Order tracking: animated progress with a pulsing current step and a
   filling connector line.
 - Sticky header: shrinks and gains shadow on scroll.
-- Checkout success: animated check (zoomIn) with the order ID popping in.
+- Checkout success: animated check (zoom-in) with the order ID popping in.
 - FAQ accordion: smooth open and close.
 - Images: fade in on load.
 - Back-to-top button that fades in after scrolling.
